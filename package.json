@@ -1,27 +1,63 @@
 {
-  "name": "javascript-natural-sort",
-  "version": "0.7.1",
-  "description": "Natural Sort algorithm for Javascript - Version 0.7 - Released under MIT license",
+  "name": "javascript-natural-sort-next",
+  "version": "0.8.0",
+  "description": "javascript-natural-sort with a real ES module build. Same algorithm, same results, drop-in.",
   "main": "naturalSort.js",
+  "module": "index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.ts",
+        "default": "./naturalSort.js"
+      }
+    },
+    "./naturalSort.js": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.ts",
+        "default": "./naturalSort.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "naturalSort.js",
+    "index.mjs",
+    "index.d.ts",
+    "index.d.mts",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Bill4Time/javascript-natural-sort.git"
+    "url": "git+https://github.com/A5omics/javascript-natural-sort-next.git"
   },
   "keywords": [
     "natural",
     "sort",
-    "javascript",
-    "array",
-    "sort",
+    "natural-sort",
+    "javascript-natural-sort",
+    "esm",
     "sorting"
   ],
-  "author": "Jim Palmer (based on chunking idea from Dave Koelle, packaged by @khous of Bill4Time)",
+  "author": "Jim Palmer (based on chunking idea from Dave Koelle, packaged by @khous of Bill4Time); ESM build by Tom Ryan",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Bill4Time/javascript-natural-sort/issues"
+    "url": "https://github.com/A5omics/javascript-natural-sort-next/issues"
   },
-  "homepage": "https://github.com/Bill4Time/javascript-natural-sort"
+  "homepage": "https://github.com/A5omics/javascript-natural-sort-next#readme",
+  "devDependencies": {
+    "javascript-natural-sort": "0.7.1"
+  }
 }

@@ -1,3 +1,51 @@
+# javascript-natural-sort-next
+
+[javascript-natural-sort](https://github.com/Bill4Time/javascript-natural-sort) with a real ES module build. It is the same algorithm with the same results, published as both ESM and CommonJS.
+
+The original has had no release since 2014 and ships CommonJS only, so Angular, Vite and other ESM bundlers warn about it:
+
+```
+▲ [WARNING] Module 'javascript-natural-sort' used by '...' is not ESM
+  CommonJS or AMD dependencies can cause optimization bailouts.
+```
+
+## Install
+
+```bash
+npm install javascript-natural-sort-next
+```
+
+```js
+import naturalSort from 'javascript-natural-sort-next'
+
+['10', 9, 2, '1', '4'].sort(naturalSort) // ['1', 2, '4', 9, '10']
+
+naturalSort.insensitive = true // case-insensitive, as in the original
+```
+
+`require('javascript-natural-sort-next')` returns the same function, as before.
+
+### Keep the old name, no code changes
+
+```json
+"dependencies": {
+  "javascript-natural-sort": "npm:javascript-natural-sort-next@^0.8.0"
+}
+```
+
+## Same results, verified
+
+- The CommonJS file is the original `naturalSort.js`, byte for byte. The ESM file is that same code with `export default` in place of `module.exports`, and a test fails if the two drift apart.
+- The original's 53 `unit-tests.html` cases give the same results as published 0.7.1. That includes the one case 0.7.1 itself gets "wrong" (issue #2, `undefined` ordering). It's kept on purpose, so nothing reorders when you switch.
+- 300,000 random comparisons, in both case modes, return the same sign as published 0.7.1. The inputs mix numbers, dates, hex, IP addresses, unicode, whitespace, `null`, `undefined` and objects.
+- Types ship for both entry points.
+
+The `insensitive` flag is set separately on the ESM and the CommonJS entry, so set it on the one you import.
+
+---
+
+## Original README
+
 ### Simple numerics
 
 ```javascript
