@@ -1,7 +1,7 @@
 {
   "name": "javascript-natural-sort-next",
-  "version": "0.8.0",
-  "description": "javascript-natural-sort with a real ES module build. Same algorithm, same results, drop-in.",
+  "version": "1.0.0",
+  "description": "Natural sort comparator that is a consistent total order. ESM + CommonJS, javascript-natural-sort API.",
   "main": "naturalSort.js",
   "module": "index.mjs",
   "types": "index.d.ts",
@@ -49,9 +49,11 @@
     "natural-sort",
     "javascript-natural-sort",
     "esm",
-    "sorting"
+    "sorting",
+    "total-order",
+    "comparator"
   ],
-  "author": "Jim Palmer (based on chunking idea from Dave Koelle, packaged by @khous of Bill4Time); ESM build by Tom Ryan",
+  "author": "Tom Ryan (based on javascript-natural-sort by Jim Palmer)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/A5omics/javascript-natural-sort-next/issues"

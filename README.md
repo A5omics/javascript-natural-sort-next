@@ -1,19 +1,6 @@
 # javascript-natural-sort-next
 
-[javascript-natural-sort](https://github.com/Bill4Time/javascript-natural-sort) with a real ES module build. It is the same algorithm with the same results, published as both ESM and CommonJS.
-
-The original has had no release since 2014 and ships CommonJS only, so Angular, Vite and other ESM bundlers warn about it:
-
-```
-▲ [WARNING] Module 'javascript-natural-sort' used by '...' is not ESM
-  CommonJS or AMD dependencies can cause optimization bailouts.
-```
-
-## Install
-
-```bash
-npm install javascript-natural-sort-next
-```
+A natural sort comparator that is a real total order, so `Array.prototype.sort` gives the same answer whatever order the input is in. It keeps the API of [javascript-natural-sort](https://github.com/Bill4Time/javascript-natural-sort), ships ESM and CommonJS, and has no dependencies.
 
 ```js
 import naturalSort from 'javascript-natural-sort-next'
@@ -23,28 +10,44 @@ import naturalSort from 'javascript-natural-sort-next'
 naturalSort.insensitive = true // case-insensitive, as in the original
 ```
 
-`require('javascript-natural-sort-next')` returns the same function, as before.
+`require('javascript-natural-sort-next')` returns the same function.
 
-### Keep the old name, no code changes
+## Why 1.0
 
-```json
-"dependencies": {
-  "javascript-natural-sort": "npm:javascript-natural-sort-next@^0.8.0"
-}
+The original comparator is not consistent. For some pairs, `naturalSort(a, b)` and `naturalSort(b, a)` return the same sign, and some triples loop:
+
+```js
+// javascript-natural-sort 0.7.1
+naturalSort('.a', '0xa')  // -1
+naturalSort('0xa', '.a')  // -1
+
+naturalSort('0.5', '1e-7') // -1
+naturalSort('1e-7', '1e-6') // -1
+naturalSort('1e-6', '0.5')  // -1, a cycle
 ```
 
-## Same results, verified
+With a comparator like that, `sort` depends on the input order. This was reported for mathjs's `compareNatural` in [josdejong/mathjs#3855](https://github.com/josdejong/mathjs/issues/3855).
 
-- The CommonJS file is the original `naturalSort.js`, byte for byte. The ESM file is that same code with `export default` in place of `module.exports`, and a test fails if the two drift apart.
-- The original's 53 `unit-tests.html` cases give the same results as published 0.7.1. That includes the one case 0.7.1 itself gets "wrong" (issue #2, `undefined` ordering). It's kept on purpose, so nothing reorders when you switch.
-- 300,000 random comparisons, in both case modes, return the same sign as published 0.7.1. The inputs mix numbers, dates, hex, IP addresses, unicode, whitespace, `null`, `undefined` and objects.
-- Types ship for both entry points.
+1.0 fixes it by construction. Each string becomes a list of pieces (a whole number, a whole date, or runs of digits and text), and lists are compared piece by piece with one fixed rule. Ties fall back to plain string order, so two different strings never compare equal (except for case in insensitive mode).
 
-The `insensitive` flag is set separately on the ESM and the CommonJS entry, so set it on the one you import.
+## What changed from 0.8 / javascript-natural-sort 0.7.1
+
+- Results are the same for most inputs. 51 of the original's 53 `unit-tests.html` cases pass (0.7.1 passes 52). The one it loses is the order of `''` against `0` and `'0'`; `''` now sorts first.
+- On random strings, 94.7% of the pairs 0.7.1 orders consistently get the same answer. The rest are mostly odd mixes of zero-padded numbers with negatives or `0`.
+- `'0.5'` is read as the number 0.5. 0.7.1 read it as text because of the leading zero, which is where the cycles above came from.
+- It is about twice as fast.
+
+If you need 0.7.1's exact results, stay on 0.8.x, which is the original code with an ESM build.
+
+## Tested
+
+- A consistency check sorts random arrays of numbers, dates, hex, versions, unicode, whitespace, `null` and objects, then checks every pair in the result (both case modes), and that shuffling the input doesn't change the output.
+- The cycles from mathjs#3855 are covered.
+- mathjs's full unit test suite (6,723 tests) passes with this comparator in place of javascript-natural-sort.
 
 ---
 
-## Original README
+## Examples
 
 ### Simple numerics
 
